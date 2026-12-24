@@ -28,3 +28,5 @@ python3 -m http.server
 - Animations turn off for people who ask their device for less motion
 
 The restaurant is not real, so the menu, prices and hours are made up and the form does not send anything.
+
+Live at https://3-beans-restaurant.vercel.app
