@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3 Beans | Dinner, coffee and dessert</title>
+  <meta name="description" content="3 Beans is a concept restaurant with a menu built from kidney beans, coffee beans and cocoa beans.">
+  <meta property="og:title" content="3 Beans">
+  <meta property="og:description" content="Dinner, coffee and dessert from three beans. A concept restaurant site.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#cbd9a8">
+  <link rel="icon" href="images/kidney-bean-small.webp" type="image/webp">
+  <link rel="preload" href="fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="logo" href="#top">3 Beans</a>
+    <nav aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#kitchen" class="hide-small">How we cook</a>
+      <a href="#book" class="button">Book a table</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. Hero -->
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <h1>Dinner, coffee and dessert from three beans.</h1>
+        <p>Kidney beans in the kitchen, coffee beans at the bar, cocoa beans for dessert.</p>
+        <div class="actions">
+          <a href="#book" class="button">Book a table</a>
+          <a href="#menu" class="link">See the menu</a>
+        </div>
+      </div>
+      <div class="hero-beans" aria-hidden="true">
+        <img class="bean bean-kidney" src="images/kidney-bean.webp" alt="" width="903" height="641">
+        <img class="bean bean-coffee" src="images/coffee-bean.webp" alt="" width="847" height="732">
+        <img class="bean bean-cocoa" src="images/cocoa-bean.webp" alt="" width="856" height="535">
+      </div>
+    </section>
+
+    <!-- 2. Menu. The three beans are the tabs. -->
+    <section class="menu" id="menu">
+      <h2>Pick a bean</h2>
+
+      <div class="bean-tabs" role="tablist" aria-label="Menu sections">
+        <button role="tab" id="tab-kidney" aria-controls="panel-kidney" aria-selected="true">
+          <img src="images/kidney-bean-small.webp" alt="" width="420" height="298">
+          <span class="tab-name">Kidney</span>
+          <span class="tab-note">Food</span>
+        </button>
+        <button role="tab" id="tab-coffee" aria-controls="panel-coffee" aria-selected="false" tabindex="-1">
+          <img src="images/coffee-bean-small.webp" alt="" width="420" height="363">
+          <span class="tab-name">Coffee</span>
+          <span class="tab-note">Drinks</span>
+        </button>
+        <button role="tab" id="tab-cocoa" aria-controls="panel-cocoa" aria-selected="false" tabindex="-1">
+          <img src="images/cocoa-bean-small.webp" alt="" width="420" height="262">
+          <span class="tab-name">Cocoa</span>
+          <span class="tab-note">Dessert</span>
+        </button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-kidney" aria-labelledby="tab-kidney" tabindex="0">
+        <ul class="dishes">
+          <li><h3>Slow rajma and rice</h3><span class="price">Rs 850</span><p>Tomato, ginger, a lot of time on a low heat.</p></li>
+          <li><h3>Smoky beans on sourdough</h3><span class="price">Rs 780</span><p>Charred onion, soft egg, green chilli.</p></li>
+          <li><h3>Black pepper bean kebabs</h3><span class="price">Rs 690</span><p>Crisp outside, mint yoghurt on the side.</p></li>
+          <li><h3>Red bean chilli, cocoa finish</h3><span class="price">Rs 950</span><p>Two beans in one bowl. Served with flatbread.</p></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-coffee" aria-labelledby="tab-coffee" tabindex="0">
+        <ul class="dishes">
+          <li><h3>Espresso</h3><span class="price">Rs 350</span><p>Short, dark, no fuss.</p></li>
+          <li><h3>Flat white</h3><span class="price">Rs 520</span><p>Double shot, whole milk. Oat if you ask.</p></li>
+          <li><h3>Cardamom cold brew</h3><span class="price">Rs 580</span><p>Steeped overnight, poured over one big ice cube.</p></li>
+          <li><h3>Condensed milk coffee</h3><span class="price">Rs 480</span><p>Sweet enough to skip dessert. Almost.</p></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-cocoa" aria-labelledby="tab-cocoa" tabindex="0">
+        <ul class="dishes">
+          <li><h3>Dark chocolate tart</h3><span class="price">Rs 650</span><p>Salted crust, sour cream.</p></li>
+          <li><h3>Thick hot chocolate</h3><span class="price">Rs 560</span><p>Comes with a spoon because you will need it.</p></li>
+          <li><h3>Cocoa nib kulfi</h3><span class="price">Rs 520</span><p>Slow milk ice cream with roasted, crunchy nibs.</p></li>
+          <li><h3>Brownie, espresso cream</h3><span class="price">Rs 620</span><p>Warm. The third bean gets a mention too.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. How we cook. The bar is drawn to scale: 720, 10 and 120 minutes. -->
+    <section class="kitchen" id="kitchen">
+      <h2>Most of cooking a bean is waiting</h2>
+      <p class="lead">One pot of rajma, with the time drawn to scale.</p>
+
+      <div class="bar" aria-hidden="true">
+        <span class="soak" style="flex-grow: 720"></span>
+        <span class="boil" style="flex-grow: 10"></span>
+        <span class="simmer" style="flex-grow: 120"></span>
+      </div>
+      <ol class="steps">
+        <li class="soak">
+          <h3>Soak, 12 hours</h3>
+          <p>Cold water, overnight. The skins loosen and the beans nearly double.</p>
+        </li>
+        <li class="boil">
+          <h3>Hard boil, 10 minutes</h3>
+          <p>The shortest step is the one nobody skips. It makes kidney beans safe to eat.</p>
+        </li>
+        <li class="simmer">
+          <h3>Simmer, 2 hours</h3>
+          <p>Low heat with onion, tomato and ginger until the sauce goes thick.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. Booking -->
+    <section class="book" id="book">
+      <div class="book-info">
+        <h2>Come hungry, stay for coffee</h2>
+        <dl>
+          <div><dt>Tuesday to Sunday</dt><dd>12 pm to 11 pm</dd></div>
+          <div><dt>Monday</dt><dd>Closed. The beans are soaking.</dd></div>
+        </dl>
+        <img src="images/kidney-bean-back.webp" alt="" loading="lazy" width="930" height="617">
+      </div>
+
+      <form id="booking" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required aria-describedby="date-error">
+          <p class="error" id="date-error"></p>
+        </div>
+        <div class="field">
+          <label for="time">Time</label>
+          <select id="time" name="time"></select>
+        </div>
+        <div class="field">
+          <span class="label" id="guests-label">Guests</span>
+          <div class="stepper" role="group" aria-labelledby="guests-label">
+            <button type="button" data-step="-1" aria-label="One guest fewer">-</button>
+            <output id="guests" aria-live="polite">2</output>
+            <button type="button" data-step="1" aria-label="One guest more">+</button>
+          </div>
+        </div>
+        <button class="button" type="submit">Book a table</button>
+        <p class="result" id="result" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-beans" aria-hidden="true">
+      <img src="images/cocoa-bean-back-small.webp" alt="" loading="lazy" width="420" height="388">
+      <img src="images/kidney-bean-small.webp" alt="" loading="lazy" width="420" height="298">
+      <img src="images/coffee-bean-side-small.webp" alt="" loading="lazy" width="420" height="435">
+    </div>
+    <p class="big-name" aria-hidden="true">3 Beans</p>
+    <p class="small">3 Beans is a concept restaurant, so the menu, prices and hours are made up. Site by <a href="https://github.com/WahibEjaz">Wahib Ejaz</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
