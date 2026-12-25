@@ -155,6 +155,9 @@ nav .button { padding: .6rem 1.15rem; font-size: 1rem; }
 .lead { margin: 1.25rem 0 clamp(2rem, 4vw, 3rem); font-size: 1.25rem; }
 .bar { display: flex; height: clamp(5rem, 11vw, 9rem); border-radius: var(--round); overflow: hidden; }
 .bar span { flex-basis: 0; }
+.bar .soak { flex-grow: 720; }
+.bar .boil { flex-grow: 10; }
+.bar .simmer { flex-grow: 120; }
 .soak { --step: var(--green-dark); }
 .boil { --step: var(--red); }
 .simmer { --step: var(--maroon); }
