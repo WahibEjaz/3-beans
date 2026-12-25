@@ -30,6 +30,8 @@ async function connect() {
     databaseURL: DATABASE,
   });
   const login = auth.getAuth(app);
+  // WebSockets only. The other way in loads scripts from outside, and the Content-Security-Policy refuses those.
+  data.forceWebSockets();
   const db = data.getDatabase(app);
   if (globalThis.EMULATOR) { // set by the tests
     auth.connectAuthEmulator(login, 'http://127.0.0.1:9099', { disableWarnings: true });
