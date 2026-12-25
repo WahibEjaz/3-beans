@@ -1,0 +1,71 @@
+/* The desk: bookings, menu and settings. Colours and fonts come from styles.css. */
+
+body { font-size: 1.0625rem; }
+main { max-width: 62rem; margin: 0 auto; padding: 1.5rem var(--side) 5rem; }
+main h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+main h2 { font: 700 1.3rem/1.25 var(--body); letter-spacing: 0; }
+main form { gap: 1.1rem 1.25rem; }
+main label { margin: 0; }
+main label > :is(input, select) { margin-top: .4rem; height: 3rem; font-size: 1.05rem; }
+main form > * { grid-column: 1 / -1; }
+main form > .half { grid-column: auto; }
+main p { max-width: 62ch; }
+
+main button {
+  min-height: 2.75rem; padding: .5rem 1.1rem;
+  border: 2px solid var(--maroon); border-radius: 99px;
+  background: transparent; color: var(--maroon);
+  font: 700 1rem/1.2 var(--body); cursor: pointer;
+}
+main button:hover { background: var(--green-dark); }
+main button:disabled { opacity: .5; cursor: default; }
+main button.main { border-color: var(--red); background: var(--red); color: #fdf6ee; }
+main button.main:hover { border-color: var(--red-dark); background: var(--red-dark); }
+main button.plain { padding-inline: 0; border: 0; text-decoration: underline; text-underline-offset: .25em; }
+main button.plain:hover { background: none; text-decoration-thickness: 2px; }
+
+/* Log in */
+.door { max-width: 27rem; margin: clamp(1rem, 6vh, 4rem) auto 0; display: grid; gap: 1.25rem; }
+.door ol { padding-left: 1.3rem; display: grid; gap: .5rem; }
+.door code { padding: .1rem .4rem; border-radius: .4rem; background: var(--green-light); overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; }
+.problem:empty, .note:empty { display: none; }
+.problem, .note { padding: .8rem 1rem; border-radius: .9rem; background: #fbeeea; font-weight: 600; }
+.note { background: var(--green-light); }
+.demo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.25rem; border-top: 2px solid var(--green-dark); font-size: 1rem; }
+.demo button { flex-shrink: 0; }
+
+/* The desk */
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; margin-bottom: 1.25rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+.tabs [aria-pressed="true"] { background: var(--maroon); color: var(--green-light); }
+.saved:empty { display: none; }
+.saved { position: sticky; top: 4.6rem; z-index: 5; margin-bottom: 1.25rem; box-shadow: 0 .5rem 1.2rem rgb(58 10 20 / .18); padding: .8rem 1rem; border-radius: .9rem; background: var(--green-light); font-weight: 600; }
+.day { margin-bottom: 2.25rem; }
+.day h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-bottom: .75rem; }
+.day h2 span { font-weight: 500; font-size: 1.05rem; }
+.rows { list-style: none; padding: 0; border-radius: 1.1rem; background: var(--green-light); }
+.rows li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; align-items: center; gap: .25rem 1rem; padding: .85rem 1.1rem; }
+.rows li + li { border-top: 2px solid var(--green); }
+.rows b { font-variant-numeric: tabular-nums; }
+.rows p { color: var(--maroon-soft); overflow-wrap: anywhere; }
+.rows .do { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+.dishes-list li { grid-template-columns: minmax(0, 1fr) auto auto; }
+.closed { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.panel-box { padding: 1.4rem; border-radius: 1.1rem; background: var(--green-light); }
+.panel-box + .panel-box { margin-top: 1.5rem; }
+.panel-box h2 { margin-bottom: 1rem; }
+
+dialog { width: min(30rem, calc(100% - 2rem)); margin: auto; padding: 1.5rem; border: 0; border-radius: 1.4rem; background: var(--green-light); color: var(--maroon); }
+dialog::backdrop { background: rgb(58 10 20 / .55); }
+dialog h2 { margin-bottom: 1rem; }
+dialog .do { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+@media (max-width: 560px) {
+  .rows li { grid-template-columns: 4.6rem minmax(0, 1fr); gap: .5rem .9rem; }
+  .rows li > b { align-self: start; white-space: nowrap; }
+  .rows .do { grid-column: 2; justify-content: flex-start; }
+  .rows .do:empty { display: none; }
+  .dishes-list li { grid-template-columns: minmax(0, 1fr) auto; }
+  .dishes-list .do { grid-column: 1 / -1; }
+}
